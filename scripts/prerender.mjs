@@ -1,6 +1,7 @@
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import escapeHtml from "escape-html";
 import { build } from "vite";
 
 const projectRoot = resolve(fileURLToPath(new URL(".", import.meta.url)), "..");
@@ -95,12 +96,4 @@ try {
   }
 } finally {
   await rm(serverBuildDirectory, { recursive: true, force: true });
-}
-
-function escapeHtml(value) {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;");
 }
